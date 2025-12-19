@@ -1,10 +1,12 @@
-import POJO.Order;
-import Steps.OrderSteps;
+import pojo.Order;
+import steps.OrderSteps;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.apache.http.HttpStatus.SC_CREATED;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.CoreMatchers.notNullValue;
 
 public class GetOrderListTest extends BaseTest {
@@ -24,7 +26,7 @@ public class GetOrderListTest extends BaseTest {
     public void getOrderListTest() {
         orderSteps
                 .getOrderList()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("orders", notNullValue());
     }
 }

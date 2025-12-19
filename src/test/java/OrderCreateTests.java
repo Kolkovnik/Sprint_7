@@ -1,5 +1,5 @@
-import POJO.Order;
-import Steps.OrderSteps;
+import pojo.Order;
+import steps.OrderSteps;
 import org.junit.Before;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
@@ -11,6 +11,7 @@ import org.junit.runners.Parameterized;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.apache.http.HttpStatus.SC_CREATED;
 import static org.hamcrest.Matchers.notNullValue;
 
 @RunWith(Parameterized.class)
@@ -65,7 +66,7 @@ public class OrderCreateTests extends BaseTest {
     public void orderCreateTest() {
         OrderSteps
                 .createOrder(order)
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("track", notNullValue());
     }
 }

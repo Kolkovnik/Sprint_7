@@ -1,5 +1,5 @@
-import POJO.Courier;
-import Steps.CourierSteps;
+import pojo.Courier;
+import steps.CourierSteps;
 import io.qameta.allure.Description;
 import io.qameta.allure.Issue;
 import io.qameta.allure.junit4.DisplayName;
@@ -7,6 +7,7 @@ import org.apache.commons.lang3.RandomStringUtils;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import static org.apache.http.HttpStatus.*;
 
 import static org.hamcrest.Matchers.equalTo;
 
@@ -41,7 +42,7 @@ public class CourierCreateTests extends BaseTest {
     public void createCourierWithValidDataTest() {
         courierSteps
                 .createCourier(courier)
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("ok", equalTo(true));
     }
 
@@ -52,7 +53,7 @@ public class CourierCreateTests extends BaseTest {
         courier.setFirstName("");
         courierSteps
                 .createCourier(courier)
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("ok", equalTo(true));
     }
 
@@ -63,11 +64,11 @@ public class CourierCreateTests extends BaseTest {
     public void createCourierWithExistingLogin() {
         courierSteps
                 .createCourier(courier)
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("ok", equalTo(true));
         courierSteps
                 .createCourier(courier)
-                .statusCode(409)
+                .statusCode(SC_CONFLICT)
                 .body("message", equalTo("Этот логин уже используется"));
     }
 
@@ -78,7 +79,7 @@ public class CourierCreateTests extends BaseTest {
         courier.setLogin("");
         courierSteps
                 .createCourier(courier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));
     }
 
@@ -89,7 +90,7 @@ public class CourierCreateTests extends BaseTest {
         courier.setPassword("");
         courierSteps
                 .createCourier(courier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для создания учетной записи"));
     }
 }

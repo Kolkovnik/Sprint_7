@@ -1,14 +1,14 @@
-package Steps;
+package steps;
 
-import POJO.Order;
+import pojo.Order;
 import io.qameta.allure.Step;
 import io.restassured.response.ValidatableResponse;
 
 import static io.restassured.RestAssured.given;
 
 public class OrderSteps {
-    private static final String createOrGetOrderRequest = "/api/v1/orders";
-    private static final String cancelOrderRequest = "/api/v1/orders/cancel";
+    private static final String CREATE_OR_GET_ORDER_REQUEST = "/api/v1/orders";
+    private static final String CANCEL_ORDER_REQUEST = "/api/v1/orders/cancel";
 
     @Step("Создание заказа")
     public static ValidatableResponse createOrder(Order order) {
@@ -16,7 +16,7 @@ public class OrderSteps {
                 .contentType("application/json")
                 .body(order)
                 .when()
-                .post(createOrGetOrderRequest)
+                .post(CREATE_OR_GET_ORDER_REQUEST)
                 .then();
     }
 
@@ -25,7 +25,7 @@ public class OrderSteps {
         return given()
                 .contentType("application/json")
                 .when()
-                .get(createOrGetOrderRequest)
+                .get(CREATE_OR_GET_ORDER_REQUEST)
                 .then();
     }
 
@@ -33,8 +33,9 @@ public class OrderSteps {
     public static ValidatableResponse cancelOrder(int orderId) {
         return given()
                 .contentType("application/json")
+                .queryParam("track", orderId)
                 .when()
-                .put(cancelOrderRequest)
+                .put(CANCEL_ORDER_REQUEST)
                 .then();
     }
 }

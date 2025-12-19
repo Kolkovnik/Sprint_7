@@ -1,5 +1,5 @@
-import POJO.Courier;
-import Steps.CourierSteps;
+import pojo.Courier;
+import steps.CourierSteps;
 import io.qameta.allure.Description;
 import io.qameta.allure.junit4.DisplayName;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -7,6 +7,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.notNullValue;
 
@@ -41,7 +42,7 @@ public class CourierLoginTests extends BaseTest {
     public void loginCourierWithValidDataTest() {
         courierSteps
                 .loginCourier(courier)
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("id", notNullValue());
     }
 
@@ -52,7 +53,7 @@ public class CourierLoginTests extends BaseTest {
         courier.setFirstName(RandomStringUtils.randomAlphabetic(8));
         courierSteps
                 .loginCourier(courier)
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("id", notNullValue());
     }
 
@@ -63,7 +64,7 @@ public class CourierLoginTests extends BaseTest {
         courier.setLogin("");
         courierSteps
                 .loginCourier(courier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -74,7 +75,7 @@ public class CourierLoginTests extends BaseTest {
         courier.setPassword("");
         courierSteps
                 .loginCourier(courier)
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -85,7 +86,7 @@ public class CourierLoginTests extends BaseTest {
         courier.setLogin("gofdnakgufa");
         courierSteps
                 .loginCourier(courier)
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
 
@@ -96,7 +97,7 @@ public class CourierLoginTests extends BaseTest {
         courier.setPassword("723485982");
         courierSteps
                 .loginCourier(courier)
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
 }

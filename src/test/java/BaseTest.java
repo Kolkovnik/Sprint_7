@@ -1,8 +1,5 @@
-import POJO.Courier;
-import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import org.junit.Before;
-import Steps.CourierSteps;
 
 public class BaseTest {
     @Before

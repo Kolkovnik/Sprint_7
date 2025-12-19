@@ -1,14 +1,14 @@
-package Steps;
+package steps;
 
-import POJO.Courier;
+import pojo.Courier;
 import io.qameta.allure.Step;
 import io.restassured.response.ValidatableResponse;
 
 import static io.restassured.RestAssured.given;
 
 public class CourierSteps {
-    private static final String createCourierRequest = "/api/v1/courier";
-    private static final String loginCourierRequest = "/api/v1/courier/login";
+    private static final String CREATE_COURIER_REQUEST = "/api/v1/courier";
+    private static final String LOGIN_COURIER_REQUEST = "/api/v1/courier/login";
 
     @Step("Создание курьера")
     public ValidatableResponse createCourier(Courier courier) {
@@ -16,7 +16,7 @@ public class CourierSteps {
                 .contentType("application/json")
                 .body(courier)
                 .when()
-                .post(createCourierRequest)
+                .post(CREATE_COURIER_REQUEST)
                 .then();
     }
 
@@ -26,7 +26,7 @@ public class CourierSteps {
                 .contentType("application/json")
                 .body(courier)
                 .when()
-                .post(loginCourierRequest)
+                .post(LOGIN_COURIER_REQUEST)
                 .then();
     }
 
@@ -35,7 +35,7 @@ public class CourierSteps {
         return given()
                 .contentType("application/json")
                 .when()
-                .delete(createCourierRequest + "/" + courierId)
+                .delete(CREATE_COURIER_REQUEST + "/" + courierId)
                 .then();
     }
 }
